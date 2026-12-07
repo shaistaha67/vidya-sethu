@@ -1,0 +1,682 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Internships | Vidya Sethu</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    
+<style>
+    .edit-modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .edit-modal-content {
+        background: #ffffff;
+        width: 100%;
+        max-width: 500px;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .edit-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .edit-modal-header h2 {
+        margin: 0;
+        color: #202b49;
+    }
+
+    .close-modal-btn {
+        border: none;
+        background: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: #555;
+    }
+
+    .edit-modal .form-group {
+        margin-bottom: 18px;
+    }
+
+    .edit-modal .form-group input,
+    .edit-modal .form-group select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 11px;
+        margin-top: 7px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+
+    .form-group select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        margin-top: 7px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background: #fff;
+        font-size: 14px;
+        color: #202b49;
+    }
+
+    .edit-modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .cancel-edit-btn {
+        padding: 11px 20px;
+        border: 1px solid #ccc;
+        background: #ffffff;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        padding: 8px 14px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 3px;
+        font-size: 13px;
+    }
+
+    .edit-btn {
+        background: #263c85;
+        color: white;
+    }
+
+    .delete-btn {
+        background: #dc3545;
+        color: white;
+    }
+
+    .edit-btn:hover {
+        background: #17295f;
+    }
+
+    .delete-btn:hover {
+        background: #b02a37;
+    }
+
+    /* Internship form layout */
+    #internshipForm .scholarship-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    /* Two fields in each row */
+    #internshipForm .scholarship-form-grid .form-group {
+        grid-column: span 1;
+    }
+
+    /* Internship document section */
+    #internshipForm .document-upload-section {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Center gender eligibility radio buttons */
+    #internshipForm .gender-options {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 12px;
+    }
+
+    /* Responsive layout */
+    @media (max-width: 768px) {
+        #internshipForm .scholarship-form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        #internshipForm .scholarship-form-grid .form-group {
+            grid-column: span 1;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">V</div>
+
+            <div>
+                <h2>Vidya<span>Sethu</span></h2>
+                <p>Admin Panel</p>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <div class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-item">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="scholarships.html" class="menu-item">
+                <span>🎓</span> Scholarships
+            </a>
+
+            <a href="internships.html" class="menu-item active">
+                <span>💼</span> Internships
+            </a>
+
+           
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-box">
+                <h4>Need Help?</h4>
+                <p>Manage opportunities and help students find their future.</p>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+                <span>↪</span> Logout
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div>
+                <h2>Internship Management</h2>
+                <p>Manage and upload internship opportunities.</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">A</div>
+
+                <div>
+                    <h4>Administrator</h4>
+                    <p>Admin</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- INTERNSHIP UPLOAD FORM -->
+
+        <div class="upload-container">
+
+            <div class="upload-heading">
+
+                <div class="upload-title-icon">💼</div>
+
+                <div>
+                    <h2>Upload New Internship</h2>
+                    <p>Add internship details and eligibility information.</p>
+                </div>
+
+            </div>
+
+            <form id="internshipForm">
+
+                <div class="scholarship-form-grid">
+
+                    <!-- FIRST ROW: INTERNSHIP NAME -->
+
+                    <div class="form-group">
+
+                        <label for="internshipName">
+                            Internship Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="internshipName"
+                            placeholder="Enter internship name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- FIRST ROW: COMPANY NAME -->
+
+                    <div class="form-group">
+
+                        <label for="companyName">
+                            Company Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="companyName"
+                            placeholder="Enter company name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- FIRST ROW: WEBSITE -->
+
+                    <div class="form-group">
+
+                        <label for="internshipWebsite">
+                            Website Name / Official URL
+                        </label>
+
+                        <input
+                            type="text"
+                            id="internshipWebsite"
+                            placeholder="Enter official website URL"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- SECOND ROW: QUALIFICATION -->
+
+                    <div class="form-group">
+
+                        <label for="qualification">
+                            Eligible Qualification
+                        </label>
+
+                        <select id="qualification" required>
+                            <option value="ALL">All Qualifications</option>
+                            <option value="10TH">10th</option>
+                            <option value="12TH">12th</option>
+                            <option value="DIPLOMA">Diploma</option>
+                            <option value="UG">Undergraduate (UG)</option>
+                            <option value="PG">Postgraduate (PG)</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- SECOND ROW: GENDER ELIGIBILITY -->
+
+                    <div class="form-group">
+
+                        <label>Gender Eligibility</label>
+
+                        <div class="gender-options">
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="genderEligibility"
+                                    value="ALL"
+                                    checked
+                                >
+                                All Genders
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="genderEligibility"
+                                    value="MALE"
+                                >
+                                Male
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="genderEligibility"
+                                    value="FEMALE"
+                                >
+                                Female
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="genderEligibility"
+                                    value="OTHERS"
+                                >
+                                Others
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DOCUMENT UPLOAD - UNCHANGED -->
+
+                <div class="document-upload-section">
+
+                    <div class="document-upload-label">
+                        Internship Document
+                    </div>
+
+                    <div class="file-upload-box">
+
+                        <div class="file-upload-icon">📄</div>
+
+                        <p class="file-upload-title">
+                            Choose an internship document
+                        </p>
+
+                        <p class="file-upload-description">
+                            Select a PDF or Word document from your device.
+                        </p>
+
+                        <input
+                            type="file"
+                            id="internshipFile"
+                            accept=".pdf,.doc,.docx"
+                            required
+                        >
+
+                        <small>Supported formats: PDF, DOC, DOCX</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="upload-form-actions">
+
+                    <button type="submit" class="upload-btn">
+                        Upload Internship
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- UPLOADED INTERNSHIPS -->
+
+        <div class="uploaded-container">
+
+            <div class="uploaded-heading">
+
+                <div>
+                    <h2>Uploaded Internships</h2>
+                    <p>Manage your uploaded internship opportunities.</p>
+                </div>
+
+                <span class="count-badge" id="internshipCount">
+                    0 Internships
+                </span>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table class="scholarship-table">
+
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Internship Name</th>
+                            <th>Company Name</th>
+                            <th>File Name</th>
+                            <th>Website</th>
+                            <th>Qualification</th>
+                            <th>Gender Eligibility</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="internshipTableBody">
+
+                        <tr>
+                            <td colspan="8" class="empty-message">
+                                Loading internships...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- EDIT INTERNSHIP MODAL -->
+
+        <div id="editInternshipModal" class="edit-modal">
+
+            <div class="edit-modal-content">
+
+                <div class="edit-modal-header">
+
+                    <h2>Edit Internship</h2>
+
+                    <button
+                        type="button"
+                        id="closeEditModal"
+                        class="close-modal-btn"
+                    >
+                        &times;
+                    </button>
+
+                </div>
+
+                <form id="editInternshipForm">
+
+                    <input type="hidden" id="editUploadId">
+
+
+                    <div class="form-group">
+
+                        <label for="editInternshipName">
+                            Internship Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editInternshipName"
+                            placeholder="Enter internship name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="editCompanyName">
+                            Company Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editCompanyName"
+                            placeholder="Enter company name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="editWebsiteName">
+                            Website URL
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editWebsiteName"
+                            placeholder="Enter official website URL"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- EDIT QUALIFICATION -->
+
+                    <div class="form-group">
+
+                        <label for="editQualification">
+                            Eligible Qualification
+                        </label>
+
+                        <select id="editQualification" required>
+                            <option value="ALL">All Qualifications</option>
+                            <option value="10TH">10th</option>
+                            <option value="12TH">12th</option>
+                            <option value="DIPLOMA">Diploma</option>
+                            <option value="UG">Undergraduate (UG)</option>
+                            <option value="PG">Postgraduate (PG)</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- EDIT GENDER -->
+
+                    <div class="form-group">
+
+                        <label for="editGenderEligibility">
+                            Gender Eligibility
+                        </label>
+
+                        <select id="editGenderEligibility" required>
+                            <option value="ALL">All Genders</option>
+                            <option value="MALE">Male</option>
+                            <option value="FEMALE">Female</option>
+                            <option value="OTHERS">Others</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="editInternshipFile">
+                            Replace Internship Document (Optional)
+                        </label>
+
+                        <input
+                            type="file"
+                            id="editInternshipFile"
+                            accept=".pdf,.doc,.docx"
+                        >
+
+                        <small>
+                            Leave empty to keep the existing document.
+                        </small>
+
+                    </div>
+
+
+                    <div class="edit-modal-actions">
+
+                        <button
+                            type="button"
+                            id="cancelEditBtn"
+                            class="cancel-edit-btn"
+                        >
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="upload-btn">
+                            Update Internship
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <footer>
+            Empowering Students Through Opportunities | Vidya Sethu
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- SweetAlert2 Library -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Internship JavaScript -->
+<script src="js/internships.js"></script>
+
+
+<!-- LOGOUT -->
+<script>
+document.getElementById("logoutBtn").addEventListener("click", async function() {
+
+    const confirmation = await Swal.fire({
+        title: "Logout?",
+        text: "Are you sure you want to logout?",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonText: "Yes, Logout",
+        cancelButtonText: "Cancel"
+    });
+
+    if (confirmation.isConfirmed) {
+        try {
+            await fetch("/api/auth/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+        } finally {
+            window.location.href = "index.html";
+        }
+    }
+
+});
+</script>
+
+</body>
+</html>

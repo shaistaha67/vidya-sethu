@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scholarships | Vidya Sethu</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <style>
+        .edit-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .edit-modal-content {
+            background: #ffffff;
+            width: 100%;
+            max-width: 500px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .edit-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .edit-modal-header h2 {
+            margin: 0;
+            color: #202b49;
+        }
+
+        .close-modal-btn {
+            border: none;
+            background: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .edit-modal .form-group {
+            margin-bottom: 18px;
+        }
+
+        .edit-modal .form-group input,
+        .edit-modal .form-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .form-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: #fff;
+            font-size: 14px;
+            color: #202b49;
+        }
+
+        .edit-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .cancel-edit-btn {
+            padding: 11px 20px;
+            border: 1px solid #ccc;
+            background: #ffffff;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 3px;
+            font-size: 13px;
+        }
+
+        .edit-btn {
+            background: #263c85;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background: #17295f;
+        }
+
+        .delete-btn:hover {
+            background: #b02a37;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">V</div>
+
+            <div>
+                <h2>Vidya<span>Sethu</span></h2>
+                <p>Admin Panel</p>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <div class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-item">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="scholarships.html" class="menu-item active">
+                <span>🎓</span> Scholarships
+            </a>
+
+            <a href="internships.html" class="menu-item">
+                <span>💼</span> Internships
+            </a>
+
+            
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-box">
+                <h4>Need Help?</h4>
+                <p>Manage opportunities and help students find their future.</p>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+                <span>↪</span> Logout
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div>
+                <h2>Scholarship Management</h2>
+                <p>Manage and upload scholarship opportunities.</p>
+            </div>
+
+            <div class="profile">
+
+                <div class="profile-icon">A</div>
+
+                <div>
+                    <h4>Administrator</h4>
+                    <p>Admin</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SCHOLARSHIP UPLOAD FORM -->
+
+        <div class="upload-container">
+
+            <div class="upload-heading">
+                <div class="upload-title-icon">🎓</div>
+
+                <div>
+                    <h2>Upload New Scholarship</h2>
+                    <p>Add scholarship details and eligibility information.</p>
+                </div>
+            </div>
+
+            <form id="scholarshipForm">
+
+                <div class="scholarship-form-grid">
+
+                    <!-- Scholarship Name -->
+                    <div class="form-group">
+                        <label for="scholarshipName">Scholarship Name</label>
+
+                        <input
+                            type="text"
+                            id="scholarshipName"
+                            placeholder="Enter scholarship name"
+                            required
+                        >
+                    </div>
+
+                    <!-- Qualification -->
+                    <div class="form-group">
+                        <label for="qualification">Eligible Qualification</label>
+
+                        <select id="qualification" required>
+                            <option value="ALL">All Qualifications</option>
+                            <option value="10TH">10th</option>
+                            <option value="12TH">12th</option>
+                            <option value="DIPLOMA">Diploma</option>
+                            <option value="UG">Undergraduate (UG)</option>
+                            <option value="PG">Postgraduate (PG)</option>
+                        </select>
+                    </div>
+
+                    <!-- Website -->
+                    <div class="form-group">
+                        <label for="websiteName">Website Name / Official URL</label>
+
+                        <input
+                            type="text"
+                            id="websiteName"
+                            placeholder="Enter official website URL"
+                            required
+                        >
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="form-group">
+                        <label>Gender Eligibility</label>
+
+                        <div class="gender-options">
+
+                            <label>
+                                <input type="radio" name="genderEligibility"
+                                       value="ALL" checked>
+                                All Genders
+                            </label>
+
+                            <label>
+                                <input type="radio" name="genderEligibility"
+                                       value="MALE">
+                                Male
+                            </label>
+
+                            <label>
+                                <input type="radio" name="genderEligibility"
+                                       value="FEMALE">
+                                Female
+                            </label>
+
+                            <label>
+                                <input type="radio" name="genderEligibility"
+                                       value="OTHERS">
+                                Others
+                            </label>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Document Upload -->
+                <div class="document-upload-section">
+
+                    <div class="document-upload-label">
+                        Scholarship Document
+                    </div>
+
+                    <div class="file-upload-box">
+
+                        <div class="file-upload-icon">📄</div>
+
+                        <p class="file-upload-title">
+                            Choose a scholarship document
+                        </p>
+
+                        <p class="file-upload-description">
+                            Select a PDF or Word document from your device.
+                        </p>
+
+                        <input
+                            type="file"
+                            id="scholarshipFile"
+                            accept=".pdf,.doc,.docx"
+                            required
+                        >
+
+                        <small>Supported formats: PDF, DOC, DOCX</small>
+
+                    </div>
+
+                </div>
+
+                <div class="upload-form-actions">
+                    <button type="submit" class="upload-btn">
+                        Upload Scholarship
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- UPLOADED SCHOLARSHIPS -->
+
+        <div class="uploaded-container">
+
+            <div class="uploaded-heading">
+
+                <div>
+                    <h2>Uploaded Scholarships</h2>
+                    <p>Manage your uploaded scholarship documents.</p>
+                </div>
+
+                <span class="count-badge" id="scholarshipCount">
+                    0 Scholarships
+                </span>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table class="scholarship-table">
+
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Scholarship Name</th>
+                            <th>File Name</th>
+                            <th>Website</th>
+                            <th>Qualification</th>
+                            <th>Gender Eligibility</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="scholarshipTableBody">
+
+                        <tr>
+                            <td colspan="7" class="empty-message">
+                                No scholarships uploaded yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- EDIT SCHOLARSHIP MODAL -->
+
+        <div id="editScholarshipModal" class="edit-modal">
+
+            <div class="edit-modal-content">
+
+                <div class="edit-modal-header">
+
+                    <h2>Edit Scholarship</h2>
+
+                    <button
+                        type="button"
+                        id="closeEditModal"
+                        class="close-modal-btn">
+                        &times;
+                    </button>
+
+                </div>
+
+                <form id="editScholarshipForm">
+
+                    <input type="hidden" id="editUploadId">
+
+                    <div class="form-group">
+
+                        <label for="editScholarshipName">
+                            Scholarship Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editScholarshipName"
+                            placeholder="Enter scholarship name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="editWebsiteName">
+                            Website URL
+                        </label>
+
+                        <input
+                            type="text"
+                            id="editWebsiteName"
+                            placeholder="Enter official website URL"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- EDIT QUALIFICATION -->
+
+                    <div class="form-group">
+
+                        <label for="editQualification">
+                            Eligible Qualification
+                        </label>
+
+                        <select id="editQualification" required>
+                            <option value="ALL">All Qualifications</option>
+                            <option value="10TH">10th</option>
+                            <option value="12TH">12th</option>
+                            <option value="DIPLOMA">Diploma</option>
+                            <option value="UG">Undergraduate (UG)</option>
+                            <option value="PG">Postgraduate (PG)</option>
+                        </select>
+
+                    </div>
+
+                    <!-- EDIT GENDER -->
+
+                    <div class="form-group">
+
+                        <label for="editGenderEligibility">
+                            Gender Eligibility
+                        </label>
+
+                        <select id="editGenderEligibility" required>
+                            <option value="ALL">All Genders</option>
+                            <option value="MALE">Male</option>
+                            <option value="FEMALE">Female</option>
+                            <option value="OTHERS">Others</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="editScholarshipFile">
+                            Replace Scholarship Document (Optional)
+                        </label>
+
+                        <input
+                            type="file"
+                            id="editScholarshipFile"
+                            accept=".pdf,.doc,.docx"
+                        >
+
+                        <small>
+                            Leave empty to keep the existing document.
+                        </small>
+
+                    </div>
+
+                    <div class="edit-modal-actions">
+
+                        <button
+                            type="button"
+                            id="cancelEditBtn"
+                            class="cancel-edit-btn">
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="upload-btn">
+                            Update Scholarship
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <footer>
+            Empowering Students Through Opportunities | Vidya Sethu
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+document.getElementById("logoutBtn").addEventListener("click", async function() {
+
+    const confirmation = await Swal.fire({
+        title: "Logout?",
+        text: "Are you sure you want to logout?",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonText: "Yes, Logout",
+        cancelButtonText: "Cancel"
+    });
+
+    if (confirmation.isConfirmed) {
+        try {
+            await fetch("/api/auth/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+        } finally {
+            window.location.href = "index.html";
+        }
+    }
+
+});
+</script>
+
+<!-- SweetAlert2 Library -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Scholarship JavaScript -->
+<script src="js/scholarship.js"></script>
+
+</body>
+</html>

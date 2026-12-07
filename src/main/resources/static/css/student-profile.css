@@ -1,0 +1,248 @@
+/* ==========================================
+   STUDENT PROFILE PAGE
+========================================== */
+
+.profile-page {
+    width: 100%;
+}
+
+.profile-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.profile-heading h2 {
+    color: #202b49;
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.profile-heading p {
+    color: #7b849d;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   PROFILE CARD
+========================================== */
+
+.profile-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(23, 41, 95, 0.06);
+    border: 1px solid #e8ebf3;
+}
+
+
+/* ==========================================
+   FORM GRID
+========================================== */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: #202b49;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 45px;
+    padding: 0 13px;
+    border: 1px solid #dce1ed;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: #202b49;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #263c85;
+    box-shadow: 0 0 0 3px rgba(38, 60, 133, 0.08);
+}
+
+.form-group input[readonly] {
+    background: #f0f2f7;
+    color: #7b849d;
+    cursor: not-allowed;
+}
+
+.form-group small {
+    color: #8b93a8;
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   PROFILE ACTION BUTTONS
+========================================== */
+
+.profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid #edf0f6;
+}
+
+.cancel-btn,
+.profile-actions button {
+    min-width: 125px;
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.cancel-btn {
+    color: #59647e;
+    background: #ffffff;
+    border: 1px solid #dce1ed;
+}
+
+.cancel-btn:hover {
+    background: #f3f5fb;
+}
+
+.profile-actions button {
+    color: #ffffff;
+    background: #263c85;
+    border: none;
+}
+
+.profile-actions button:hover {
+    background: #17295f;
+}
+
+.profile-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+
+    .profile-card {
+        padding: 22px;
+    }
+
+    .profile-grid {
+        gap: 18px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        padding: 18px;
+    }
+
+    .profile-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .cancel-btn,
+    .profile-actions button {
+        width: 100%;
+    }
+
+    .profile-heading h2 {
+        font-size: 19px;
+    }
+}
+
+/* ==========================================
+   SIDEBAR BRAND - LOGO BESIDE NAME
+========================================== */
+
+.sidebar-brand {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 15px 12px;
+}
+
+.sidebar-brand img {
+    width: 55px;
+    height: 55px;
+    max-width: 55px;
+    object-fit: contain;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.sidebar-brand .brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.sidebar-brand .brand-text h2 {
+    font-size: 15px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+
+
+
+/* ==========================================
+   LEFT ALIGNMENT FOR FORM LABELS
+========================================== */
+
+.profile-grid .form-group {
+    align-items: flex-start;
+}
+
+.profile-grid .form-group label {
+    display: block;
+    width: 100%;
+    text-align: left;
+}
+
+.profile-grid .form-group input,
+.profile-grid .form-group select {
+    text-align: left;
+}

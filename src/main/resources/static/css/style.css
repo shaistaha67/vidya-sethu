@@ -1,0 +1,161 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #eef3fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+/* Login Container */
+.login-container {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* Login Header */
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.brand-logo img {
+    width: 5px;
+    height: 5px;
+    object-fit: contain;
+}
+
+.brand-logo h1 {
+    color: #174a8b;
+    letter-spacing: 3px;
+    margin-bottom: 0;
+}
+
+.login-header h1 {
+    color: #174a8b;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.login-header h2 {
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.login-header p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+/* Input Fields */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #174a8b;
+}
+
+/* Login Button */
+button {
+    width: 100%;
+    padding: 14px;
+    background: #174a8b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #103665;
+}
+
+/* Register Link */
+.register-link {
+    text-align: center;
+    margin-top: 25px;
+    color: #666;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #174a8b;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* Login Message */
+#loginMessage {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .login-container {
+        padding: 30px 25px;
+    }
+
+    .brand-logo img {
+        width: 85px;
+        height: 85px;
+    }
+    
+    #vidyaLogo {
+    display: block;
+    width: 60px !important;
+    height: 60px !important;
+    max-width: 60px !important;
+    object-fit: contain;
+    margin: 0 auto 20px;
+    }
+}

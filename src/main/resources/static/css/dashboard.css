@@ -1,0 +1,964 @@
+
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f5fb;
+    color: #202b49;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+    width: 260px;
+    background: #17295f;
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px 35px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    background: white;
+    color: #263c85;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.brand h2 {
+    font-size: 20px;
+    color: white;
+}
+
+.brand h2 span {
+    color: #f1b75e;
+}
+
+.brand p {
+    font-size: 10px;
+    color: #c6cee5;
+    margin-top: 4px;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #aab6d6;
+    letter-spacing: 1.5px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.menu-item {
+    text-decoration: none;
+    color: #dce3f5;
+    padding: 15px 13px;
+    border-radius: 9px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    transition: 0.3s;
+}
+
+.menu-item span {
+    font-size: 19px;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: #30488f;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.help-box {
+    background: #263c85;
+    border-radius: 12px;
+    padding: 17px;
+    margin-bottom: 20px;
+}
+
+.help-box h4 {
+    color: #f1b75e;
+    margin-bottom: 8px;
+}
+
+.help-box p {
+    color: #dce3f5;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 13px;
+    background: transparent;
+    border: 1px solid #53659c;
+    color: white;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.logout-btn span {
+    margin-right: 10px;
+}
+
+.logout-btn:hover {
+    background: #a83434;
+    border-color: #a83434;
+}
+
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.main-content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 30px 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h2 {
+    font-size: 26px;
+    color: #202b49;
+    margin-bottom: 5px;
+}
+
+.topbar p {
+    font-size: 13px;
+    color: #858da1;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: #263c85;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.profile h4 {
+    font-size: 14px;
+}
+
+.profile p {
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+
+/* =====================================
+   WELCOME BANNER
+===================================== */
+
+.welcome-banner {
+    background: linear-gradient(120deg, #263c85, #17295f);
+    border-radius: 17px;
+    padding: 38px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    margin-bottom: 35px;
+}
+
+.welcome-banner span {
+    color: #f1b75e;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.welcome-banner h1 {
+    font-size: 31px;
+    margin: 14px 0;
+}
+
+.welcome-banner p {
+    font-size: 14px;
+    color: #dce3f5;
+    line-height: 1.7;
+    max-width: 500px;
+}
+
+.banner-icon {
+    font-size: 75px;
+}
+
+
+/* =====================================
+   SECTION HEADINGS
+===================================== */
+
+.section-heading {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #202b49;
+}
+
+
+/* =====================================
+   STATISTICS CARDS
+===================================== */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 38px;
+}
+
+.stat-card {
+    background: white;
+    padding: 24px;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px rgba(20, 35, 80, 0.05);
+    border: 1px solid #edf0f7;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    font-size: 27px;
+    margin-bottom: 14px;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    color: #858da1;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.stat-card a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.blue h2,
+.blue a {
+    color: #263c85;
+}
+
+.green h2,
+.green a {
+    color: #159b79;
+}
+
+.orange h2,
+.orange a {
+    color: #d58a27;
+}
+
+
+/* =====================================
+   INFORMATION CARDS
+===================================== */
+
+.info-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.info-card {
+    background: white;
+    border-radius: 13px;
+    padding: 23px;
+    border: 1px solid #edf0f7;
+}
+
+.info-card span {
+    font-size: 28px;
+}
+
+.info-card h3 {
+    margin: 15px 0 9px;
+    font-size: 16px;
+}
+
+.info-card p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #858da1;
+}
+
+
+/* =====================================
+   INDIVIDUAL PAGES
+===================================== */
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+.page-banner {
+    background: white;
+    padding: 30px;
+    border-radius: 13px;
+    margin-bottom: 25px;
+    border-left: 5px solid #263c85;
+}
+
+.page-banner h1 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.page-banner p {
+    font-size: 14px;
+    color: #858da1;
+}
+
+.opportunity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.opportunity-card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    border: 1px solid #edf0f7;
+    box-shadow: 0 5px 20px rgba(20, 35, 80, 0.04);
+    transition: 0.3s;
+}
+
+.opportunity-card:hover {
+    transform: translateY(-4px);
+}
+
+.tag {
+    display: inline-block;
+    background: #edf1ff;
+    color: #263c85;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 7px 12px;
+    border-radius: 20px;
+    margin-bottom: 17px;
+}
+
+.opportunity-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.opportunity-card p {
+    color: #858da1;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.opportunity-card .details {
+    margin-top: 12px;
+    color: #263c85;
+    font-weight: 600;
+}
+
+.opportunity-card a {
+    display: inline-block;
+    margin-top: 18px;
+    background: #263c85;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.opportunity-card a:hover {
+    background: #17295f;
+}
+
+
+/* =====================================
+   SCHOLARSHIP UPLOAD FORM
+===================================== */
+
+.upload-container {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid #e8ebf3;
+    box-shadow: 0 6px 25px rgba(20, 35, 80, 0.05);
+    margin-bottom: 30px;
+    max-width: 100%;
+}
+
+/* Form Heading */
+
+.upload-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 30px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #edf0f7;
+}
+
+.upload-title-icon {
+    width: 52px;
+    height: 52px;
+    background: #edf1ff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.upload-heading h2 {
+    font-size: 21px;
+    color: #202b49;
+    margin-bottom: 7px;
+}
+
+.upload-heading p {
+    font-size: 13px;
+    color: #858da1;
+}
+
+/* Two Column Form Layout */
+
+.scholarship-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 30px;
+    row-gap: 25px;
+}
+
+.form-group {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.form-group label,
+.document-upload-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #303b58;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* Text Inputs and Dropdowns */
+
+.scholarship-form-grid .form-group input:not([type="radio"]),
+.scholarship-form-grid .form-group select {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #dce1ec;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #303b58;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.25s;
+}
+
+.scholarship-form-grid .form-group input:focus,
+.scholarship-form-grid .form-group select:focus {
+    border-color: #263c85;
+    box-shadow: 0 0 0 3px rgba(38, 60, 133, 0.08);
+}
+
+/* Gender Options */
+
+.gender-options {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    min-height: 48px;
+}
+
+.gender-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: #505b72;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.gender-options input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    accent-color: #263c85;
+    cursor: pointer;
+}
+
+/* Document Upload */
+
+.document-upload-section {
+    margin-top: 30px;
+}
+
+.document-upload-label {
+    margin-bottom: 10px;
+}
+
+.file-upload-box {
+    background: #f8f9fd;
+    border: 1.5px dashed #b9c3df;
+    border-radius: 12px;
+    padding: 15px;
+    width: 45%;
+    margin: 0 auto;
+    text-align: center;
+    transition: 0.25s;
+    pointer-events: none;
+}
+
+.file-upload-box:hover {
+    border-color: #263c85;
+    background: #f3f5fc;
+}
+
+.file-upload-icon {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.file-upload-title {
+    font-size: 13px;
+    color: #303b58;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.file-upload-description {
+    font-size: 11px;
+    color: #858da1;
+    margin-bottom: 10px;
+}
+
+.file-upload-box input[type="file"] {
+    display: block;
+    max-width: 100%;
+    margin: 0 auto;
+    font-family: inherit;
+    font-size: 12px;
+    color: #505b72;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+.file-upload-box small {
+    display: block;
+    margin-top: 12px;
+    color: #9299a9;
+    font-size: 11px;
+}
+
+/* Upload Button */
+
+.upload-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #edf0f7;
+}
+
+.upload-form-actions .upload-btn {
+    min-width: 190px;
+    background: #263c85;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.upload-form-actions .upload-btn:hover {
+    background: #17295f;
+    transform: translateY(-2px);
+}
+
+
+/* =====================================
+   UPLOADED SCHOLARSHIP TABLE
+===================================== */
+
+.uploaded-container {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #edf0f7;
+    box-shadow: 0 5px 20px rgba(20, 35, 80, 0.04);
+}
+
+.uploaded-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.uploaded-heading h2 {
+    font-size: 20px;
+    color: #202b49;
+    margin-bottom: 8px;
+}
+
+.uploaded-heading p {
+    font-size: 13px;
+    color: #858da1;
+}
+
+.count-badge {
+    background: #edf1ff;
+    color: #263c85;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.scholarship-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.scholarship-table th {
+    background: #f4f6fc;
+    color: #263c85;
+    padding: 15px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.scholarship-table td {
+    padding: 15px;
+    border-bottom: 1px solid #edf0f7;
+    color: #505b72;
+    font-size: 13px;
+}
+
+.scholarship-table a {
+    color: #263c85;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.scholarship-table a:hover {
+    text-decoration: underline;
+}
+
+.empty-message {
+    text-align: center !important;
+    color: #999 !important;
+    padding: 30px !important;
+}
+
+.delete-btn {
+    background: #fff0f0;
+    color: #c03939;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.delete-btn:hover {
+    background: #c03939;
+    color: white;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    color: #a0a6b5;
+    font-size: 12px;
+    margin-top: 45px;
+    padding-bottom: 10px;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN - TABLET
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .main-content {
+        padding: 25px;
+    }
+
+    .stats-container,
+    .info-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN - MOBILE
+===================================== */
+
+@media (max-width: 750px) {
+
+    .sidebar {
+        width: 75px;
+        padding: 20px 10px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 5px 0 35px;
+    }
+
+    .brand > div:last-child,
+    .menu-title,
+    .help-box {
+        display: none;
+    }
+
+    .brand h2,
+    .brand p {
+        display: none;
+    }
+
+    .menu-item {
+        justify-content: center;
+        padding: 14px 5px;
+        font-size: 0;
+    }
+
+    .menu-item span {
+        font-size: 21px;
+    }
+
+    .logout-btn {
+        display: block;
+        text-align: center;
+        font-size: 0;
+        padding: 13px 5px;
+    }
+
+    .logout-btn span {
+        font-size: 18px;
+        margin: 0;
+    }
+
+    .main-content {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+        padding: 20px 15px;
+    }
+
+    .stats-container,
+    .info-container,
+    .opportunity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-banner {
+        padding: 25px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 24px;
+    }
+
+    .banner-icon {
+        display: none;
+    }
+
+    .topbar {
+        gap: 10px;
+    }
+
+    .topbar h2 {
+        font-size: 20px;
+    }
+
+    .profile {
+        display: none;
+    }
+
+    .upload-container,
+    .uploaded-container {
+        padding: 18px;
+    }
+
+    .uploaded-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .scholarship-form-grid {
+        grid-template-columns: 1fr;
+        row-gap: 22px;
+    }
+
+    .file-upload-box {
+        width: 80%;
+    }
+
+    .upload-form-actions .upload-btn {
+        width: 100%;
+    }
+}
+
+
+/* =====================================
+   SMALL MOBILE SCREENS
+===================================== */
+
+@media (max-width: 400px) {
+
+    .main-content {
+        padding: 15px 10px;
+    }
+
+    .page-banner {
+        padding: 20px;
+    }
+
+    .page-banner h1 {
+        font-size: 21px;
+    }
+
+    .upload-container,
+    .uploaded-container {
+        padding: 14px;
+    }
+
+    .file-upload-box {
+        width: 100%;
+    }
+
+}
+
+
+/* =====================================
+   EDIT SCHOLARSHIP MODAL BUTTON
+===================================== */
+
+.edit-modal .upload-btn {
+    background: #263c85;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.edit-modal .upload-btn:hover {
+    background: #17295f;
+}
+
+.opportunity-card a {
+    display: inline-block;
+    margin-right: 15px;
+    margin-top: 10px;
+}

@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Vidya Sethu</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+
+            <div class="brand">
+                <img src="/images/vidya-sethu-logo.jpeg"
+                     alt="Vidya Sethu Logo"
+                     style="width: 45px; height: 45px; object-fit: contain;">
+
+                <div>
+                    <h2>Vidya<span>Sethu</span></h2>
+                    <p>Student Panel</p>
+                </div>
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <div class="sidebar-menu">
+
+                <a href="student-dashboard.html" class="menu-item active">
+                    <span>⌂</span> Dashboard
+                </a>
+
+                <a href="student-dashboard.html#scholarships" class="menu-item">
+                    <span>🎓</span> Scholarships
+                </a>
+
+                <a href="student-dashboard.html#internships" class="menu-item">
+                    <span>💼</span> Internships
+                </a>
+
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="help-box">
+                    <h4>Need Help?</h4>
+                    <p>Discover opportunities and build your future.</p>
+                </div>
+
+                <button class="logout-btn" id="logoutBtn">
+                    <span>↪️</span> Logout
+                </button>
+
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p>Explore opportunities and build your future.</p>
+                </div>
+
+                <a href="/student-profile.html" class="profile"
+                   style="text-decoration: none; color: inherit; cursor: pointer;">
+
+                    <div class="profile-icon" id="studentProfileIcon">S</div>
+
+                    <div>
+                        <h4 id="studentProfileName">Loading...</h4>
+                        <p>View Profile</p>
+                    </div>
+
+                </a>
+
+            </header>
+
+            <!-- ====================================== -->
+            <!-- DASHBOARD SECTION -->
+            <!-- ====================================== -->
+
+            <section class="page-section active" id="dashboard">
+
+                <div class="welcome-banner">
+
+                    <div>
+                        <span>WELCOME TO VIDYA SETHU</span>
+                        <h1>Your Future Starts Here!</h1>
+                        <p>
+                            Discover scholarships and internships all in one place.
+                        </p>
+                    </div>
+
+                    <div class="banner-icon">🎓</div>
+
+                </div>
+
+                <h3 class="section-heading">Explore Opportunities</h3>
+
+                <div class="stats-container">
+
+                    <div class="stat-card blue">
+                        <div class="stat-icon">🎓</div>
+                        <h2 id="totalScholarships">0</h2>
+                        <p>Scholarships</p>
+                        <a href="#scholarships">Explore Now →</a>
+                    </div>
+
+                    <div class="stat-card green">
+                        <div class="stat-icon">💼</div>
+                        <h2 id="totalInternships">0</h2>
+                        <p>Internships</p>
+                        <a href="#internships">Explore Now →</a>
+                    </div>
+
+                </div>
+
+                <h3 class="section-heading">Why Vidya Sethu?</h3>
+
+                <div class="info-container">
+
+                    <div class="info-card">
+                        <span>🔍</span>
+                        <h3>Easy Discovery</h3>
+                        <p>
+                            Find opportunities from different sources in one place.
+                        </p>
+                    </div>
+
+                    <div class="info-card">
+                        <span>🎯</span>
+                        <h3>Right Opportunities</h3>
+                        <p>
+                            Discover opportunities that support your education and career.
+                        </p>
+                    </div>
+
+                    <div class="info-card">
+                        <span>🚀</span>
+                        <h3>Build Your Future</h3>
+                        <p>
+                            Take the next step towards your dreams.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ====================================== -->
+            <!-- SCHOLARSHIPS SECTION -->
+            <!-- ====================================== -->
+
+            <section class="page-section" id="scholarships">
+
+                <div class="page-banner">
+                    <h1>🎓 Scholarships</h1>
+                    <p>
+                        Explore scholarship opportunities for your education.
+                    </p>
+                </div>
+
+                <!-- Scholarships uploaded by Admin -->
+                <h3 class="section-heading">Available Scholarships</h3>
+
+                <div class="opportunity-grid" id="scholarshipList">
+                    <p>Loading scholarships...</p>
+                </div>
+
+            </section>
+
+            <!-- ====================================== -->
+            <!-- INTERNSHIPS SECTION -->
+            <!-- ====================================== -->
+
+            <section class="page-section" id="internships">
+
+                <div class="page-banner">
+                    <h1>💼 Internship Opportunities</h1>
+                    <p>
+                        Gain experience and develop professional skills.
+                    </p>
+                </div>
+
+                <div class="opportunity-grid" id="internshipContainer">
+                    <p>Loading eligible internships...</p>
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer>
+                © 2026 Vidya Sethu.
+                Empowering Students Through Opportunities.
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- STUDENT DASHBOARD JAVASCRIPT -->
+    <script src="/js/student-dashboard.js"></script>
+
+</body>
+</html>
